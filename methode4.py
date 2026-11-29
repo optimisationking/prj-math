@@ -42,7 +42,7 @@ def merit(X, rho):
 
 def armijo_step(Xk, gradk, dk, rho):
     # armijo backtracking on the merit function
-    # returns the step
+    # returns the step and the updated rho
 
     lam = Xk[2]
     c = -gradk[2]
@@ -55,7 +55,7 @@ def armijo_step(Xk, gradk, dk, rho):
     while merit(Xk + alpha * dk, rho) > phik + C_ARMIJO * alpha * slope and alpha > ALPHA_MIN:
         alpha /= 2.0
 
-    return alpha
+    return alpha, rho
 
 def bfgs_update(Bk, Xk, Xnew):
     # update Bk with the BFGS formula
@@ -86,7 +86,7 @@ def methode4(X0):
 
     while norm > p.EPS and k < p.KMAX:
         dk = bfgs_direction(Xk, gradk, Bk)
-        ak = armijo_step(Xk, gradk, dk, rho)   # update step on the merit function
+        ak, rho = armijo_step(Xk, gradk, dk, rho)   # update step and rho on the merit function
         Xnew = update_X(Xk, ak, dk)     
         Bk = bfgs_update(Bk, Xk, Xnew)      # update Bk
         Xk = Xnew       # update Xk
