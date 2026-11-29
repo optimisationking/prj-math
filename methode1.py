@@ -9,8 +9,7 @@ LOG_FILE = "resultat_methode1.csv"
 # Méthode 1 : Gradient à pas fixe 
 
 def direction(gradk):
-    dk = -gradk 
-    return dk
+    return -gradk 
 
 def updateX(Xk, alpha, dk):
     return Xk + alpha * dk
@@ -30,7 +29,7 @@ def methode1(X0, alpha):
         norme = np.linalg.norm(gradk)   # norme de grad L(X_k+1)
         k += 1
 
-        rows.append(lg.make_row(k, Xk, norme, X_star)) 
+        rows.append(lg.make_row(k, Xk, norme, X_star))  # update log
         
         if not np.isfinite(norme) or np.linalg.norm(Xk) > p.XMAX:       # the iterates diverged: stop
             break
